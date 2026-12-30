@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fcfcfa; --fg: #1d1f21; --muted: #62676d; --line: #e4e4df; --accent: #1f5fbf; --code: #f4f4f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111316; --fg: #e6e6e3; --muted: #9ba1a8; --line: #2a2e33; --accent: #7db0ff; --code: #191c21; }
+  .astro-code, .astro-code span { color: var(--shiki-dark) !important; }
+}
+@media (prefers-color-scheme: light) {
+  .astro-code, .astro-code span { color: var(--shiki-light); }
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; background: var(--bg); color: var(--fg);
+  font: 1.0625rem/1.7 system-ui, -apple-system, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 1.5rem 0; }
+header { border-bottom: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); margin-top: 4rem; color: var(--muted); font-size: .9rem; }
+.brand { font-weight: 700; color: var(--fg); text-decoration: none; }
+nav { display: flex; gap: 1.25rem; }
+h1 { line-height: 1.25; margin: 2.5rem 0 .5rem; }
+h2, h3 { line-height: 1.3; margin-top: 2.25rem; }
+.lead, .meta, time, .posts p { color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .95rem; }
+.posts { list-style: none; padding: 0; margin-top: 2rem; }
+.posts li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.posts time { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.posts a { font-weight: 600; }
+.posts p { margin: .25rem 0 0; font-size: .95rem; }
+@media (max-width: 32rem) { .posts li { grid-template-columns: 1fr; gap: 0; } }
+code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); padding: .15em .35em; border-radius: 4px; }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; overflow-x: auto; line-height: 1.55; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .75rem; text-align: left; }
+img { max-width: 100%; height: auto; }
