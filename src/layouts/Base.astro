@@ -3,6 +3,12 @@ import '../styles/global.css';
 import { SITE } from '../posts';
 interface Props { title?: string; description?: string }
 const { title, description = SITE.description } = Astro.props;
+const NAV = [
+  { href: '/', label: 'Posts' },
+  { href: '/series/', label: 'Series' },
+  { href: '/tags/', label: 'Tags' },
+  { href: '/about/', label: 'About' },
+];
 const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 ---
 <!doctype html>
@@ -22,9 +28,9 @@ const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
     <header>
       <a class="brand" href="/">{SITE.title}</a>
       <nav>
-        <a href="/">Posts</a>
-        <a href="/tags/">Tags</a>
-        <a href="/about/">About</a>
+        {NAV.map(({ href, label }) => (
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+        ))}
       </nav>
     </header>
     <main><slot /></main>

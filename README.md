@@ -22,6 +22,17 @@ draft: false
 ---
 ```
 
+## Series
+
+Add `series` and `chapter` to a post's frontmatter. Readers get the list of chapters and previous/next links.
+
+```md
+series: database-internals
+chapter: 2
+```
+
+To start a new series, add it to `src/series.ts`.
+
 ## Deploy
 
 In the repo on GitHub, set Settings > Pages > Source to **GitHub Actions**.

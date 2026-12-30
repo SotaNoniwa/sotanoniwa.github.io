@@ -1,12 +1,18 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts, formatDate } from '../../posts';
+import SeriesNav from '../../components/SeriesNav.astro';
+import { getPosts, getSeriesPosts, formatDate } from '../../posts';
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
+const { series } = post.data;
+const chapters = series ? await getSeriesPosts(series) : [];
+const index = chapters.findIndex((p) => p.id === post.id);
+const prev = chapters[index - 1];
+const next = series ? chapters[index + 1] : undefined;
 ---
 <Base title={post.data.title} description={post.data.description}>
   <article>
@@ -15,6 +21,13 @@ const { Content } = await render(post);
       <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
       {post.data.tags.map((tag) => <a href={`/tags/${tag}/`}>#{tag}</a>)}
     </p>
+    {series && <SeriesNav series={series} posts={chapters} current={post.id} />}
     <Content />
+    {(prev || next) && (
+      <nav class="pager" aria-label="Series">
+        {prev && <a href={`/posts/${prev.id}/`}>← Chapter {prev.data.chapter}: {prev.data.title}</a>}
+        {next && <a class="next" href={`/posts/${next.id}/`}>Chapter {next.data.chapter}: {next.data.title} →</a>}
+      </nav>
+    )}
   </article>
 </Base>

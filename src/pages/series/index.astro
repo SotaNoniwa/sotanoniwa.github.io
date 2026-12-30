@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getSeriesPosts } from '../../posts';
+import { SERIES, SERIES_IDS } from '../../series';
+const all = await Promise.all(SERIES_IDS.map(async (id) => ({ id, count: (await getSeriesPosts(id)).length })));
+const published = all.filter((s) => s.count > 0);
+---
+<Base title="Series">
+  <h1>Series</h1>
+  {published.length === 0 && <p class="lead">No series published yet.</p>}
+  {published.map(({ id, count }) => (
+    <section>
+      <h2><a href={`/series/${id}/`}>{SERIES[id].title}</a></h2>
+      <p>{SERIES[id].description} ({count} {count === 1 ? 'chapter' : 'chapters'})</p>
+    </section>
+  ))}
+</Base>

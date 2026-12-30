@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { SERIES, type SeriesId } from '../series';
+interface Props { series: SeriesId; posts: CollectionEntry<'posts'>[]; current: string }
+const { series, posts, current } = Astro.props;
+---
+<aside class="series">
+  <p>Series: <a href={`/series/${series}/`}>{SERIES[series].title}</a></p>
+  <ol>
+    {posts.map((post) => (
+      <li value={post.data.chapter}>
+        {post.id === current
+          ? <strong aria-current="page">{post.data.title}</strong>
+          : <a href={`/posts/${post.id}/`}>{post.data.title}</a>}
+      </li>
+    ))}
+  </ol>
+</aside>
